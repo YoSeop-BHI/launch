@@ -1,0 +1,7 @@
+# Implementation
+
+1. Capture the design spec path and digest, base revision, allowed files, and acceptance criteria. Include data roles, model behavior, metrics, and the supported entry point when these are part of the spec. Use the same spec for both workers.
+2. Start `launch-coder` (Terra Medium). Have it implement and run focused checks through the normal entry point. Record the exact source snapshot and checks. Use a commit or another reproducible source snapshot that includes new files. Follow the project's commit rules.
+3. Once the coder is idle, start or reuse `launch-reviewer` (Sol Medium). Give it the same spec, exact snapshot, base diff, and test evidence. The reviewer reads source and can run checks in scratch space. The coder owns source edits. Check that review tests leave the submitted source intact.
+4. The reviewer writes `review.json` with status (`APPROVED`, `CHANGES_REQUESTED`, or `SPEC_DECISION_REQUIRED`), spec digest, source snapshot, checks, and actionable findings. Each blocking finding names the spec requirement, code location, reproduction or evidence, and acceptance criterion. Preserve review history by round.
+5. Send actionable findings to the same coder session. Return the revised snapshot to the same reviewer. Continue until approval of the current snapshot. If the same blocker survives two revisions, have the main session inspect the evidence and resolve the interpretation or request a spec decision. Any changed approved source must be reviewed before submission.
